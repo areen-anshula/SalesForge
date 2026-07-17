@@ -56,7 +56,7 @@ class Migration(migrations.Migration):
             name='UserProfile',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('phone_number', models.CharField(max_length=10)),
+                ('phone_number', models.CharField(max_length=15)),
                 ('shipping_address', models.TextField()),
                 ('profile_picture', models.ImageField(upload_to='')),
                 ('user', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL)),
