@@ -1,41 +1,41 @@
 from rest_framework import serializers
+from django.contrib.auth.models import User
 from .models import UserProfile
 from .models import Category
-from .models import CartItem
-from .models import Cart
+from .models import CartItem, OrderItem
+from .models import Cart, Order
 from .models import Product
 
 class UserProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = UserProfile
         fields = "__all__"
-        read_only_fields = ('id', 'username', 'email', 'first_name', 'last_name')
         extra_kwargs = {}
 
+class UserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = '__all__'
+
     def validate_email(self, email):
-        if UserProfile.objects.filter(email=email).exists():
+        if User.objects.filter(email=email).exists():
             raise serializers.ValidationError('email already exists')
         elif '@' not in email:
-            raise serializers.ValidationError('email not valid')
+            raise serializers.ValidationError('email address not allowed')
         return email
-
-    def validate_username(self, username):
-        if UserProfile.objects.filter(username=username).exists():
-            raise serializers.ValidationError('username already exists')
-        return username
 
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
-        fields = ('id', 'name')
-        read_only_fields = ('id', 'name')
+        fields = '__all__'
+        read_only_fields = ('id',)
         extra_kwargs = {}
 
 class ProductSerializer(serializers.ModelSerializer):
     class Meta:
         model = Product
-        fields = ('id', 'name', 'description', 'price', 'image', 'category', 'user', 'is_active')
-        read_only_fields = ('id', 'name')
+        fields = '__all__'
+        read_only_fields = ('id', 'total_sold', 'created_at', 'updated_at')
         extra_kwargs = {'user': {'read_only': True}}
 
     def validate_price(self, value):
@@ -46,13 +46,23 @@ class ProductSerializer(serializers.ModelSerializer):
 class CartItemSerializer(serializers.ModelSerializer):
     class Meta:
         model = CartItem
-        fields = ('id', 'user', 'product', 'quantity', 'cart_item')
-        read_only_fields = ('id', 'user', 'product', 'quantity', 'cart_item')
+        fields = '__all__'
+        read_only_fields = ('id')
         extra_kwargs = {'user': {'read_only': True}}
 
 class CartSerializer(serializers.ModelSerializer):
     class Meta:
         model = Cart
-        fields = ('id', 'user', 'product', 'quantity', 'cart_item')
-        read_only_fields = ('id', 'user', 'product', 'quantity', 'cart_item')
+        fields = '__all__'
+        read_only_fields = ('id', 'created_at')
         extra_kwargs = {'user': {'read_only': True}}
+
+class OrderSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Order
+        fields = '__all__'
+
+class OrderItemSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = OrderItem
+        fields = '__all__'
