@@ -20,7 +20,7 @@ def product_detail(request, pk):
     serializer = ProductSerializer(product)
     return Response(serializer.data)
 
-@api_view(['GET'])
+@api_view(['DELETE'])
 @permission_classes([IsAuthenticated])
 def delete_product(request, pk):
     product = get_object_or_404(Product, pk=pk)
@@ -48,7 +48,7 @@ def category_detail(request, pk):
     serializer = CategorySerializer(category)
     return Response(serializer.data)
 
-@api_view(['GET'])
+@api_view(['DELETE'])
 @permission_classes([IsAuthenticated])
 def delete_category(request, pk):
     category = get_object_or_404(Category, pk=pk)
@@ -69,7 +69,7 @@ def cart_detail(request, pk):
     serializer = CartSerializer(cart)
     return Response(serializer.data)
 
-@api_view(['GET'])
+@api_view(['DELETE'])
 @permission_classes([IsAuthenticated])
 def delete_cart(request, pk):
     cart = get_object_or_404(Cart, pk=pk)
@@ -83,7 +83,7 @@ def cart_item_list(request):
     serializer = CartItemSerializer(cart_item, many=True)
     return Response(serializer.data)
 
-@api_view(['GET'])
+@api_view(['DELETE'])
 @permission_classes([IsAuthenticated])
 def delete_cart_item(request):
     cart_item = CartItem.objects.filter(cart_user=request.user, )
@@ -104,7 +104,7 @@ def order_detail(request, pk):
     serializer = OrderSerializer(order)
     return Response(serializer.data)
 
-@api_view(['GET'])
+@api_view(['DELETE'])
 @permission_classes([IsAuthenticated])
 def delete_order(request, pk):
     order = get_object_or_404(Order, pk=pk)
@@ -118,7 +118,7 @@ def order_item_list(request, pk):
     serializer = OrderItemSerializer(order_item, many=True)
     return Response(serializer.data)
 
-@api_view(['GET'])
+@api_view(['DELETE'])
 @permission_classes([IsAuthenticated])
 def delete_order_item(request):
     order_item = OrderItem.objects.filter(order_user=request.user, )
